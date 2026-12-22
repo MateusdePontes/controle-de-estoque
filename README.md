@@ -2,7 +2,7 @@
 
 Aplicação web para cadastrar categorias e produtos e registrar entradas e saídas.
 
-![Tela do controle de estoque](print.png)
+![Tela do controle de estoque](controle-estoque/print.png)
 
 ## Funcionalidades
 - Cadastro de categorias e produtos
