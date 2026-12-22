@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controle de estoque</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Controle de estoque</h1>
+
+<h2>Categorias</h2>
+<form id="fCat"><input name="nome" placeholder="Nome da categoria" required><button>Adicionar categoria</button></form>
+<ul id="cats"></ul>
+
+<h2>Produtos</h2>
+<form id="fProd">
+  <input name="nome" placeholder="Produto" required>
+  <select name="categoria" required></select>
+  <input name="minimo" type="number" min="0" placeholder="Estoque mínimo" required>
+  <input name="custo" type="number" min="0" step="0.01" placeholder="Preço de custo (R$)" required>
+  <button>Adicionar produto</button>
+</form>
+<div class="filtros">
+  <input id="busca" type="search" placeholder="Buscar produto" aria-label="Buscar produto">
+  <select id="filtroCat" aria-label="Filtrar por categoria"></select>
+  <select id="filtroSit" aria-label="Filtrar por situação"><option value="">Todas as situações</option><option>OK</option><option>Repor</option><option>Sem estoque</option></select>
+</div>
+<p>Valor total em estoque: <strong id="total"></strong></p>
+<div class="scroll"><table><thead><tr><th>Produto<th>Categoria<th>Saldo<th>Mínimo<th>Situação<th>Custo<th>Valor<th>Ações</thead><tbody id="prods"></tbody></table></div>
+
+<h2>Movimentações</h2>
+<form id="fMov">
+  <select name="produto" required></select>
+  <select name="tipo"><option>Entrada</option><option>Saída</option></select>
+  <input name="qtd" type="number" min="1" placeholder="Quantidade" required>
+  <button>Registrar movimentação</button>
+</form>
+<div class="scroll"><table><thead><tr><th>Data<th>Produto<th>Tipo<th>Quantidade<th>Ações</thead><tbody id="movs"></tbody></table></div>
+<script src="app.js"></script>
+</body>
+</html>
